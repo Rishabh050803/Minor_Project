@@ -378,7 +378,7 @@ class OpenAIToolUseClient(BaseToolUseClient):
             "model": self.model,
             "messages": openai_messages,
             "temperature": 0,
-            "max_tokens": 4096,
+            "max_completion_tokens": 4096,
         }
         if openai_tools:
             kwargs["tools"] = openai_tools

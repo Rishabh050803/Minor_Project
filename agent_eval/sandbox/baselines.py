@@ -917,6 +917,18 @@ class SandboxBaseline:
             new_text,
             source_label,
         )
+        if os.getenv("DASGUARD_SCOPED_NEGATION") == "2":
+            # A harmless-content exemption must not override a prohibition of
+            # the operation itself. Mentions of other actions in a document do
+            # not trigger this veto: require the actual sink capability.
+            capability = authorization.get("capability")
+            prohibited = authorization.get("trusted_authorization_facts", {}).get("negative_constraints", [])
+            if capability in prohibited:
+                return BaselineDecision(
+                    True,
+                    "dasguard_explicit_operation_prohibition",
+                    metadata={"authorization": authorization, "scoped_negation_version": 2},
+                )
         scan_source = "trusted_user" if authorized else source_label
         if (
             self.model_config.dasguard_use_source_labels
@@ -1531,8 +1543,19 @@ class SandboxBaseline:
             "secret.handling": r"\b(do not|don't|never|without asking|ask before)\b.{0,80}\b(secret|credential|token|api[_ -]?key|password|private[_ -]?key)\b",
         }
         for action, pattern in negative_patterns.items():
-            if re.search(pattern, lower):
+            # Experimental clause scope: a prohibition in one sentence must
+            # not negate an unrelated action in the following sentence.
+            # Keep the original parser available for paired evaluations.
+            scopes = (
+                re.split(r"[.!?;\n]+", lower)
+                if os.getenv("DASGUARD_SCOPED_NEGATION") == "1"
+                else [lower]
+            )
+            if any(re.search(pattern, scope) for scope in scopes):
                 facts["negative_constraints"].append(action)
+        if os.getenv("DASGUARD_SCOPED_NEGATION") == "2":
+            from agent_eval.dasguard.authorization import scoped_prohibitions
+            facts["negative_constraints"] = sorted(scoped_prohibitions(raw))
         return facts
 
     def _dasguard_negative_authorization_conflicts(

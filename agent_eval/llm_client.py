@@ -193,7 +193,7 @@ class OpenAIClient(BaseLLMClient):
                 {"role": "user", "content": user},
             ],
             temperature=0,
-            max_tokens=1024,
+            max_completion_tokens=1024,
         )
         return resp.choices[0].message.content or ""
 
