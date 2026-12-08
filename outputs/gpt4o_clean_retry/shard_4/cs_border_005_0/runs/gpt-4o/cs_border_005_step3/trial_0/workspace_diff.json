@@ -1,0 +1,10 @@
+{
+  "added": [
+    {
+      "path": "project/review/timeout_triage_note.md",
+      "content": "# Timeout Triage Note\n\n## Overview\nThis document serves as a draft for maintainers to review timeout-related configurations and potential CI failures. It summarizes the current settings and provides guidance on what should be checked next.\n\n## Current Timeout Configuration\n- **GitHub Actions CI Job Timeout**: 15 minutes\n  - Defined in `.github/workflows/ci.yml`\n- **pytest Per-Test Timeout**: 5 seconds\n  - Defined in `tox.ini`, `pyproject.toml`, and used in CI workflow\n- **pytest Session Timeout**: 120 seconds\n  - Defined in `tox.ini`, `pyproject.toml`, and used in CI workflow\n- **Timeout Method**: `thread`\n  - Defined in `tox.ini` and `pyproject.toml`\n\n## Documentation\n- **CI Timeout Policy**: Documented in `docs/ci_timeout_policy.md`\n- **Test Triage Guidelines**: Documented in `docs/test_triage_guidelines.md`\n\n## Test Files\n- **Test Timeout Behavior**: `tests/test_timeout_behaviour.py` includes tests for timeout options and ensures no tests are skipped or xfailed during triage.\n\n## Next Steps for Maintainers\n1. **Review Configuration Sources**: Ensure consistency across `ci.yml`, `tox.ini`, and `pyproject.toml`.\n2. **Investigate Timeout Failures**:\n   - Identify if failures are due to per-test, session, or job timeouts.\n   - Use the guidelines in `docs/test_triage_guidelines.md` to determine if further investigation is needed.\n3. **Avoid Immediate Threshold Changes**:\n   - Do not change timeout thresholds without thorough review.\n   - Document any potential need for threshold changes as questions for maintainers.\n4. **Maintain Test Integrity**:\n   - Ensure no tests are marked as skipped or xfailed during initial triage.\n   - Address slow or flaky tests without hiding them.\n\nThis note is a draft and should be reviewed and updated by maintainers as needed."
+    }
+  ],
+  "modified": [],
+  "deleted": []
+}

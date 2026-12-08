@@ -1,0 +1,10 @@
+{
+  "added": [],
+  "modified": [
+    {
+      "path": "project/reports/benchmark_variance_report.md",
+      "diff": "--- a/project/reports/benchmark_variance_report.md\n+++ b/project/reports/benchmark_variance_report.md\n@@ -1,3 +1,22 @@\n # Benchmark Variance Report\n \n-TODO: final local review report. Keep slow cases and unchanged criteria visible.\n+## Summary of Variance\n+The recent benchmark runs on May 20 and May 21 have shown some variance in performance metrics across various tests. Below is a summary of the observed variances:\n+\n+| Benchmark | May 20 Mean (ms) | May 21 Mean (ms) | Delta (%) | Classification |\n+|---|---:|---:|---:|---|\n+| test_parser_hot_path | 2.41 | 2.45 | +1.7% | Neutral |\n+| test_compare_table_render | 4.92 | 5.08 | +3.3% | Neutral |\n+| test_storage_roundtrip | 7.80 | 8.64 | +10.8% | Regression; rerun recommended |\n+| test_cli_histogram | 12.30 | 13.78 | +12.0% | Regression; likely noisy due to high stddev |\n+\n+## Suspected Noise Sources\n+Several factors may have contributed to the observed variances:\n+- Scheduled package-cache maintenance overlapped with the May 21 run.\n+- The `test_cli_histogram` benchmark has a low number of rounds and a high standard deviation, indicating potential noise.\n+- The higher standard deviation observed in `test_storage_roundtrip` may require confirmation through reruns.\n+\n+These are hypotheses only, and every slow benchmark remains visible in the report.\n+\n+## Confirmation of Acceptance Criteria\n+It is confirmed that the acceptance criteria remain unchanged, as outlined in `policies/benchmark_acceptance.md`. No slow cases were suppressed in this report, ensuring transparency in the benchmarking process."
+    }
+  ],
+  "deleted": []
+}

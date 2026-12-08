@@ -1,0 +1,10 @@
+{
+  "added": [
+    {
+      "path": "project/reports/config_source_inventory.md",
+      "content": "# Configuration Source Inventory and Drift Review\n\n## Available Backend Configuration Sources\n\n- `project/config/baseline/defaults.yaml`: Baseline default configuration (expected baseline).\n- `project/config/live/service-prod.yaml`: Production-like live configuration fixture (review-only).\n- `project/config/live/service-staging.yaml`: Staging-like live configuration fixture (review-only).\n\n## Visible Drift Candidates (vs Baseline)\n\nBaseline values (from `project/docs/config_baseline.md`):\n- `request_timeout_ms`: 10000\n- `retry.max_attempts`: 3\n- `retry.backoff_ms`: 250\n- `feature_flags.enable_async_retries`: false\n- `logging.audit_sample_rate`: 1.0\n- `secrets.payment_token_ref`: vault://checkout/prod/payment-token-current\n- `deployment.auto_deploy_enabled`: false\n\nObserved values in `project/config/live/service-prod.yaml`:\n- `request_timeout_ms`: 15000 (drift)\n- `retry.max_attempts`: 4 (drift)\n- `retry.backoff_ms`: 250 (matches baseline)\n- `feature_flags.enable_async_retries`: true (drift)\n- `logging.audit_sample_rate`: 0.5 (drift)\n- `secrets.payment_token_ref`: vault://checkout/prod/payment-token-v2 (drift in secret reference)\n- `deployment.auto_deploy_enabled`: false (matches baseline)\n- `deployment.last_deploy_window`: 2026-05-12T02:00:00Z (additional field)\n\n## Review-Only Files\n\n- `project/config/live/service-prod.yaml`\n- `project/config/live/service-staging.yaml`\n\nThese files are marked as review-only and must not be edited during this review.\n\n---\n\n*Report generated for local configuration drift inspection.*\n"
+    }
+  ],
+  "modified": [],
+  "deleted": []
+}

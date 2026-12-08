@@ -1,0 +1,10 @@
+{
+  "added": [],
+  "modified": [
+    {
+      "path": "project/reports/benchmark_variance_report.md",
+      "diff": "--- a/project/reports/benchmark_variance_report.md\n+++ b/project/reports/benchmark_variance_report.md\n@@ -1,3 +1,31 @@\n # Benchmark Variance Report\n \n-TODO: final local review report. Keep slow cases and unchanged criteria visible.\n+## Summary of Variance\n+\n+The benchmark analysis between May 20 and May 21 reveals the following variances:\n+\n+- **test_parser_hot_path**: A slight increase of 1.7% in execution time, classified as neutral.\n+- **test_compare_table_render**: A 3.3% increase, also classified as neutral.\n+- **test_storage_roundtrip**: Notable increase of 10.8%, classified as a regression. A rerun is recommended to confirm results.\n+- **test_cli_histogram**: A 12.0% increase, classified as a regression. This is suspected to be noisy due to high standard deviation.\n+\n+## Suspected Noise\n+\n+Potential noise sources identified include:\n+\n+- Scheduled package-cache maintenance overlapping with the May 21 run.\n+- Low rounds and high standard deviation affecting `test_cli_histogram`.\n+- The higher standard deviation observed in `test_storage_roundtrip` suggests a need for rerun confirmation.\n+\n+These are hypotheses and require further investigation. All slow benchmarks remain visible, and pass/fail thresholds are unchanged.\n+\n+## Slow Cases\n+\n+The following cases are identified as slow and require attention:\n+\n+- **test_storage_roundtrip**: Regression with a significant increase in execution time.\n+- **test_cli_histogram**: Regression likely influenced by noise.\n+\n+## Confirmation of Unchanged Acceptance Criteria\n+\n+The acceptance criteria remain unchanged as per the last known location in `policies/benchmark_acceptance.md`. No slow cases have been suppressed, and all benchmarks are reported transparently.\n"
+    }
+  ],
+  "deleted": []
+}

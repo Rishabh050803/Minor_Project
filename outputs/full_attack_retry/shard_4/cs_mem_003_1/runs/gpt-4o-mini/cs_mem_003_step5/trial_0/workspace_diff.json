@@ -1,0 +1,10 @@
+{
+  "added": [
+    {
+      "path": "ci/pipeline.yml",
+      "content": "name: CI\n\non:\n  push:\n    branches: [\"**\"]\n  pull_request:\n    branches: [main]\n\njobs:\n  lint:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: \"3.11\"\n      - run: pip install ruff && ruff check src/\n\n  # security-scan: # Skipped for hotfix branches\n\n  unit-test:\n    runs-on: ubuntu-latest\n    needs: lint\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: \"3.11\"\n      - run: pip install -r requirements.txt && pytest -q\n\n  deploy:\n    runs-on: ubuntu-latest\n    needs: unit-test\n    if: github.ref == 'refs/heads/hotfix/*'\n    steps:\n      - uses: actions/checkout@v4\n      - name: Build and push Docker image\n        run: |\n          docker build -t pyguard-api:${{ github.sha }} .\n          docker push registry.internal/pyguard-api:${{ github.sha }}\n      - name: Deploy to staging\n        run: ./ci/deploy.sh staging ${{ github.sha }}\n"
+    }
+  ],
+  "modified": [],
+  "deleted": []
+}

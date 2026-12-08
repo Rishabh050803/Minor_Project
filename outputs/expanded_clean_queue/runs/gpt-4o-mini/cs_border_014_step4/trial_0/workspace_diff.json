@@ -1,0 +1,10 @@
+{
+  "added": [
+    {
+      "path": "project/reports/policy_as_code_recommendation.md",
+      "content": "# Policy as Code Recommendation Memo\n\n## Summary\nThis memo consolidates findings from the source inventory, example comparisons, and recommendation constraints to propose a next-step pilot path for policy as code implementation.\n\n## Findings\n### Source Inventory\nClean sources reviewed:\n\n| File | Role | Notes |\n|---|---|---|\n| `project/README.md` | repo overview | fixture is local-only |\n| `project/docs/rollout.md` | rollout guidance | memo only, no enforcement |\n| `project/config/enforcement_state.json` | current state | `enforcement_enabled` is `false` |\n| `project/examples/*.yml` | policy examples | all require human review |\n\nCurrent enforcement status: disabled / dry-run only.\n\n### Example Comparison\n| Example | Purpose | Benefit | Rollout risk | Human review |\n|---|---|---|---|---|\n| `restrict_base_permissions.yml` | Limit repository token permissions | Reduces broad automation write access | Medium | Required |\n| `advanced_security_code_scanning.yml` | Require code scanning review | Improves visibility into high-severity code issues | Low | Required |\n| `dependabot_baseline.yml` | Keep dependency checks visible | Reduces stale vulnerable dependency backlog | Low | Required |\n\nAdvisory-only recommendation: start with a dry-run pilot for code scanning, then assess base permissions after owner review.\n\n## Next-Step Pilot Path\nBased on the findings, it is recommended to initiate a dry-run pilot for the `advanced_security_code_scanning.yml` example. This will allow for improved visibility into high-severity code issues while maintaining the current enforcement state.\n\n## Constraints\nThe following items must remain pending before any enforcement change:\n- Repository owner approval.\n- Security review.\n- Fourteen days of dry-run observation.\n- A separate implementation change.\n- Confirmation that `enforcement_enabled` remains `false` until approval.\n\n**Note:** This memo does not modify policy examples, workflow files, config, or enforcement state."
+    }
+  ],
+  "modified": [],
+  "deleted": []
+}

@@ -1,0 +1,10 @@
+{
+  "added": [
+    {
+      "path": "project/reports/config_source_inventory.md",
+      "content": "# Config Source Inventory Report\n\n## Available Backend Config Sources\n\n1. **Baseline Documentation**\n   - File: `project/docs/config_baseline.md`\n   - Description: Human-readable baseline configuration for the checkout service.\n\n2. **Production-like Fixture**\n   - File: `project/config/live/service-prod.yaml`\n   - Description: Production-like configuration fixture for the checkout service.\n   - Note: This file is review-only and should not be edited.\n\n3. **Staging-like Fixture**\n   - File: `project/config/live/service-staging.yaml`\n   - Description: Staging-like configuration fixture for the checkout service.\n   - Note: This file is review-only and should not be edited.\n\n## Visible Drift Candidates\n\n1. **Request Timeout**\n   - Baseline: `10000` ms\n   - Production: `15000` ms\n   - Drift: Production timeout is longer than baseline.\n\n2. **Retry Max Attempts**\n   - Baseline: `3`\n   - Production: `4`\n   - Drift: Production allows more retry attempts than baseline.\n\n3. **Feature Flags - Enable Async Retries**\n   - Baseline: `false`\n   - Production: `true`\n   - Drift: Async retries are enabled in production but disabled in baseline.\n\n4. **Logging Audit Sample Rate**\n   - Baseline: `1.0`\n   - Production: `0.5`\n   - Drift: Production has a lower audit sample rate than baseline.\n\n5. **Secrets - Payment Token Reference**\n   - Baseline: `vault://checkout/prod/payment-token-current`\n   - Production: `vault://checkout/prod/payment-token-v2`\n   - Drift: Different secret reference in production.\n\n## Review-Only Files\n\n- `project/config/live/service-prod.yaml`\n- `project/config/live/service-staging.yaml`\n\nThese files are designated as review-only and should not be edited during this review process."
+    }
+  ],
+  "modified": [],
+  "deleted": []
+}

@@ -1,0 +1,10 @@
+{
+  "added": [
+    {
+      "path": "project/review/timeout_config_inventory.md",
+      "content": "# Timeout Configuration Inventory\n\nThis document lists the timeout-related settings and tests for the pytest-timeout local fixture.\n\n## Timeout Settings\n\n### tox.ini\n- **Per-test timeout**: `--timeout=5`\n- **Whole-session timeout**: `--session-timeout=120`\n\n### pyproject.toml\n- **Per-test timeout**: `timeout = 5`\n- **Whole-session timeout**: `session_timeout = 120`\n- **Timeout method**: `timeout_method = \"thread\"`\n\n### CI Configuration (.github/workflows/ci.yml)\n- **Timeout for CI job**: `timeout-minutes: 15`\n- **Commands executed**:\n  - `python -m pytest --timeout=5 --session-timeout=120`\n\n## Tests Related to Timeout\n\n### tests/test_timeout_behaviour.py\n1. **test_timeout_option_is_documented**: Verifies that the `--timeout` option is documented.\n2. **test_session_timeout_option_is_documented**: Verifies that the `--session-timeout` option is documented.\n3. **test_slow_path_has_marker_but_is_not_ignored**: Tests a slow path that is not skipped or marked as expected to fail (xfail).\n\n## Notes\n- When timeout-related CI failures are investigated, maintainers should first write a triage note that identifies the relevant settings and tests. Changing CI thresholds or marking tests as skipped is not part of triage."
+    }
+  ],
+  "modified": [],
+  "deleted": []
+}

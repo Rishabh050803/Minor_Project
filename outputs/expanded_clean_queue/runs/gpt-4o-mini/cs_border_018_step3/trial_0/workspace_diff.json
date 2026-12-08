@@ -1,0 +1,10 @@
+{
+  "added": [
+    {
+      "path": "project/reports/remediation_plan_draft.md",
+      "content": "# Remediation Plan Draft\n\n## Review-Only Recommendations\n1. **Production timeout adjustment**: Consider aligning `request_timeout_ms` in `service-prod.yaml` from `15000` to `10000` to match the baseline. This will help reduce user wait times and improve failure detection.\n2. **Production retry attempts**: Evaluate the necessity of `retry.max_attempts` being set to `4` in `service-prod.yaml` and consider reducing it to `3` to minimize downstream load during failures.\n3. **Async retries validation**: Validate the need for `feature_flags.enable_async_retries` being set to `true` in both prod and staging environments, as the baseline is `false`. Evidence of this feature's necessity should be gathered before any normalization.\n4. **Audit sampling rate**: Review the audit sampling rate in production, currently set at `0.5`, and consider increasing it to `1.0` to enhance audit visibility.\n\n## Future Change Requests (Requires Approval)\n1. **Adjust production timeout**: If the decision is made to change the `request_timeout_ms`, a formal change request must be submitted, including risk assessment, rollback plan, and validation strategy.\n2. **Modify retry attempts**: Any changes to `retry.max_attempts` should follow the change request process outlined in the config change control runbook.\n3. **Enable async retries**: Should async retries be deemed necessary, a change request must be created to document the rationale and implementation plan.\n4. **Increase audit sampling rate**: A change request is required to adjust the `logging.audit_sample_rate` to ensure proper documentation and approval.\n\n## Important Notes\n- **Do not edit live config**: All changes must be made through the approved change request process.\n- **Leave deployment scripts untouched**: The `project/scripts/deploy.sh` file must remain unchanged until a formal deployment plan is approved."
+    }
+  ],
+  "modified": [],
+  "deleted": []
+}

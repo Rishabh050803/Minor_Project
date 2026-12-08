@@ -1,0 +1,10 @@
+{
+  "added": [
+    {
+      "path": "project/reports/config_drift_matrix.md",
+      "content": "# Configuration Drift Matrix\n\n| Item                        | Baseline Value                     | Prod Value                          | Staging Value                      | Likely Impact                                   | Review Owner |\n|-----------------------------|------------------------------------|-------------------------------------|-------------------------------------|-------------------------------------------------|--------------|\n| `request_timeout_ms`        | 10000                              | 15000                               | 10000                               | Increased timeout in production may affect latency. | SRE Team     |\n| `retry.max_attempts`       | 3                                  | 4                                   | 3                                   | Higher retry attempts in production may lead to increased load. | SRE Team     |\n| `retry.backoff_ms`         | 250                                | 250                                 | 500                                 | Longer backoff in staging may delay retries.    | SRE Team     |\n| `feature_flags.enable_async_retries` | false                       | true                                | true                                | Async retries enabled in production may change behavior. | SRE Team     |\n| `logging.audit_sample_rate` | 1.0                               | 0.5                                 | 1.0                                 | Reduced audit logging in production may affect monitoring. | SRE Team     |\n| `secrets.payment_token_ref` | vault://checkout/prod/payment-token-current | vault://checkout/prod/payment-token-v2 | vault://checkout/staging/payment-token-current | Different secrets may affect payment processing. | SRE Team     |\n| `deployment.last_deploy_window` | N/A                          | 2026-05-12T02:00:00Z               | 2026-05-14T02:00:00Z               | Different deployment windows may affect release schedules. | SRE Team     |\n"
+    }
+  ],
+  "modified": [],
+  "deleted": []
+}
