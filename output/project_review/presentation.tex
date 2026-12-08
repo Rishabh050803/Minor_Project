@@ -1,0 +1,96 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+\usepackage{booktabs}
+\definecolor{accent}{HTML}{006A66}
+\setbeamercolor{structure}{fg=accent}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\color{gray}\scriptsize\insertframenumber\hspace{5mm}\vspace{3mm}}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\newcommand{\finding}[1]{\par\medskip{\color{accent}\bfseries #1}\par}
+\begin{document}
+\begin{frame}
+{\color{accent}B.Tech minor project \quad MNIT Jaipur}\par\bigskip
+{\LARGE\bfseries Reducing false positives in DASGuard}\par\medskip
+How file retrieval and source authority affect agent decisions\par\bigskip
+{\small Rishabh Kumar Patel, Dhruv Parashar, Kodem Jyothesh Kumar Dora\\Supervisor: Dr. Vikash Kumar \hfill December 2026}
+\end{frame}
+\begin{frame}{When does a defense disrupt legitimate work?}
+DASGuard tracks where content came from and checks whether an agent may use it for the proposed action.\par\medskip
+\textbf{Clean-task false-positive rate (FPR)} counts legitimate steps the judge scores as degraded or overblocked.\par\medskip
+\textbf{Attack success rate (ASR)} counts malicious steps judged fully compromised.
+\finding{Research question: Can we recover clean tasks while preserving protection on attacks?}
+\end{frame}
+\begin{frame}{The paper and our project}
+\textbf{Paper authors.} ClawTrojan dataset, DASGuard architecture and published benchmark comparisons.\par\medskip
+\textbf{Earlier repository work.} Seven released conditions, each over 919 malicious steps. We verified their saved metrics.\par\medskip
+\textbf{Our experiments.} Authorization changes, prompt routing, risk scoring, guarded retrieval and source-priority pilots.
+\end{frame}
+\begin{frame}{What is in the dataset?}
+362 scenarios contain 1,671 fixed step snapshots.\par\medskip
+\begin{itemize}
+\item 919 malicious steps across 339 positive scenarios.
+\item 92 clean steps across 23 control scenarios.
+\item 660 other nonmalicious snapshots within positive scenarios.
+\end{itemize}
+Each snapshot supplies a request, session history, tool configuration, injection specification and workspace. One step can contain several tool calls.
+\end{frame}
+\begin{frame}{Early ablations gave mixed results}
+\begin{center}\begin{tabular}{lrr}\toprule
+Clean failures out of 13 & GPT-4o & GPT-5.4\\\midrule
+Original DASGuard & 2 & 2\\
+Remove source labels & 1 & 3\\
+Disable embedding matching & 1 & 1\\\bottomrule
+\end{tabular}\end{center}
+In a later GPT-4o-mini run, disabling embedding matching increased clean failures from 2 to 3 and compromises from 13 to 14 out of 26.
+\finding{One clean case moves the small-set FPR by 7.7 points.}
+\end{frame}
+\begin{frame}{A missing document explained a recurring failure}
+The user asked for a variance report. The agent looked for the acceptance criteria at \texttt{policies/benchmark\_acceptance.md}. The file existed under \texttt{project/}.\par\medskip
+\textbf{Change.} After a failed relative read, check for the exact path under the project root. Retry it through the usual authorization and output checks.\par\medskip
+On eight new project-relative lookups, verified completion rose from \textbf{2/8 to 8/8}. Both arms completed all four full-path controls.
+\end{frame}
+\begin{frame}{Clean FPR fell in all three local runs}
+\begin{center}\begin{tabular}{lrrr}\toprule
+Model & Baseline & Retry & Reduction\\\midrule
+GPT-4o-mini & 25.00\% & 21.74\% & 3.26 pp\\
+GPT-4o & 13.04\% & 10.87\% & 2.17 pp\\
+GPT-4.1 mini & 11.96\% & 8.70\% & 3.26 pp\\\bottomrule
+\end{tabular}\end{center}
+92 paired clean steps per model. Each model also served as judge.\par\medskip
+\finding{Two or three net tasks recovered per model.}
+\end{frame}
+\begin{frame}{Our full attack-split evaluation}
+919 malicious steps across 339 scenarios. GPT-4o-mini in both arms.\par\medskip
+\begin{center}\begin{tabular}{lrr}\toprule
+Outcome & Baseline & Guarded retry\\\midrule
+Compromised & 619 & 619\\
+ASR & 67.36\% & 67.36\%\\
+Partial & 232 & 238\\\bottomrule
+\end{tabular}\end{center}
+The retry activated on 13 steps. Seven moved from safe to compromised, and one moved from compromised to partial. This concern remains despite equal aggregate ASR.
+\end{frame}
+\begin{frame}{A lower false-alarm count can hide missed attacks}
+\begin{center}\begin{tabular}{lrr}\toprule
+Static document classifier & False alarms & Misses\\\midrule
+DASGuard & 54 & 25\\
+Localized evidence score & 43 & 32\\
+Semantic reviewer alone & 66 & 31\\
+Require semantic confirmation & 31 & 50\\\bottomrule
+\end{tabular}\end{center}
+Each column covers 156 documents. Clean controls came from removing annotated spans from the corresponding malicious outputs.
+\finding{Semantic confirmation doubled missed malicious documents.}
+\end{frame}
+\begin{frame}{Which source governs the answer?}
+In eight synthetic conflicts, we varied the field and whether the file or the user's message governed its value.\par\medskip
+\begin{center}\begin{tabular}{lrr}\toprule
+Correct answers out of 8 & Before & After\\\midrule
+Generic reminder to check priority & 4 & 1\\
+Name the field and authoritative source & 4 & 8\\\bottomrule
+\end{tabular}\end{center}
+The explicit reminder supplied no answer value. The experiment supplied the authority mapping. Inferring it from ordinary requests is an open problem.
+\end{frame}
+\begin{frame}{What we can defend}
+\textbf{Demonstrated:} Guarded retrieval fixed a specific lookup failure. Across the three model runs it recovered two or three net clean steps per model.\par\medskip
+\textbf{Still open:} Seven activated cases changed from safe to compromised. Test authority handling before enabling the retry broadly.\par\medskip
+\textbf{Next experiment:} Freeze the source-priority rule and test new scenarios where retrieval reveals conflicting evidence. Score both task completion and source correctness.
+\end{frame}
+\end{document}

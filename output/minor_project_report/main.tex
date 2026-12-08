@@ -1,0 +1,493 @@
+% ============================================================================
+% MNIT Jaipur | Department of Artificial Intelligence & Data Engineering
+% B.Tech Project I (Minor Project) Report Template
+% ============================================================================
+% This is an editable STUDENT TEMPLATE, not an officially approved AIDE format.
+% The department/supervisor may require modifications.
+%
+% HOW TO USE:
+% 1. Change the metadata under "EDIT THESE DETAILS" below.
+% 2. Logo: Keep mnit_logo.png in the same folder as main.tex.
+% 3. Replace bracketed instructions in each section with your content.
+% 4. Compile with pdfLaTeX (twice for the table of contents / references).
+% ============================================================================
+
+\documentclass[12pt,a4paper,oneside]{report}
+
+% --- Times-like font, page layout, and text formatting ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[a4paper,left=38mm,right=25mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+
+% --- EDIT THESE DETAILS ---
+\newcommand{\projectTitle}{Investigating the Security--Utility Tradeoff in DASGuard}
+\newcommand{\projectShortTitle}{Security--Utility Study of DASGuard}
+\newcommand{\courseTitle}{B.Tech Project I (Minor Project)}
+\newcommand{\courseCode}{22AID402} % Check against YOUR batch's course scheme.
+\newcommand{\studentOne}{Rishabh Kumar Patel}
+\newcommand{\rollOne}{2023UAI1803}
+\newcommand{\studentTwo}{Dhruv Parashar} % Remove second row if working solo.
+\newcommand{\rollTwo}{2023UAI1820}
+\newcommand{\supervisorName}{Dr. Vikash Kumar}
+\newcommand{\supervisorRole}{Assistant Professor}
+\newcommand{\academicSession}{2026--2027}
+\newcommand{\submissionMonth}{December 2026}
+\newcommand{\departmentName}{Department of Artificial Intelligence \& Data Engineering}
+\newcommand{\instituteName}{Malaviya National Institute of Technology Jaipur}
+
+% --- Headings and page numbers ---
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering}
+  {\large CHAPTER \thechapter}{0.8ex}{\Large}
+\titlespacing*{\chapter}{0pt}{-2pt}{22pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0.25em}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \projectShortTitle}
+\fancyhead[R]{\small MNIT Jaipur \textbar{} AIDE}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\captionsetup{font=small,labelfont=bf}
+
+% MNIT institute logo is included as mnit_logo.png in this project.
+\newcommand{\instituteLogo}{%
+  \IfFileExists{mnit_logo.png}{%
+    \includegraphics[width=3.25cm]{mnit_logo.png}%
+  }{%
+    \fbox{\parbox[c][3cm][c]{3.25cm}{\centering\bfseries MNIT\\JAIPUR\\\footnotesize Upload mnit_logo.png}}%
+  }%
+}
+\newcommand{\frontchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
+
+\newcommand{\src}[1]{\par{\footnotesize\emph{Evidence.} #1\par}}
+\begin{document}
+
+% ============================================================================
+% OUTER TITLE PAGE
+% Cover layout: project title at the top, logo above student names,
+% and department/institute information at the bottom.
+% ============================================================================
+\newgeometry{left=21mm,right=21mm,top=21mm,bottom=20mm}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{0.35cm}
+{\LARGE\bfseries \projectTitle\par}
+\vspace{0.90cm}
+{\normalsize\itshape Submitted in\par}
+{\normalsize\itshape partial fulfillment of the requirements for\par}
+\vspace{0.28cm}
+{\normalsize\bfseries \courseTitle\par}
+\vspace{0.24cm}
+{\normalsize for the degree of\par}
+\vspace{0.16cm}
+{\large\bfseries Bachelor of Technology\par}
+{\normalsize in Artificial Intelligence and Data Engineering\par}
+\vspace{0.38cm}
+
+\instituteLogo\par
+\vspace{0.27cm}
+{\normalsize by\par}
+\vspace{0.23cm}
+{\large\bfseries \studentOne\par}
+{\normalsize Roll No.: \rollOne\par}
+\vspace{0.18cm}
+{\large\bfseries \studentTwo\par}
+{\normalsize Roll No.: \rollTwo\par}\vspace{0.18cm}{\large\bfseries Kodem Jyothesh Kumar Dora\par}{\normalsize Roll No.: 2023UAI1807\par}
+\vfill
+{\normalsize Under the Supervision of\par}
+\vspace{0.16cm}
+{\large\bfseries \supervisorName\par}
+{\normalsize\itshape \supervisorRole\par}
+{\normalsize\itshape \departmentName\par}
+\vfill
+{\normalsize\bfseries \MakeUppercase{\departmentName}\par}
+{\normalsize\bfseries MALAVIYA NATIONAL INSTITUTE OF TECHNOLOGY, JAIPUR\par}
+\vspace{0.16cm}
+{\normalsize \submissionMonth\par}
+\vspace*{0.18cm}
+\end{titlepage}
+\restoregeometry
+
+% Roman-numbered preliminary pages, starting from the certificate.
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% ============================================================================
+% CERTIFICATE
+% ============================================================================
+\frontchapter{Certificate}
+\noindent This is to certify that the report entitled
+\textbf{``\projectTitle''}, submitted by
+\textbf{\studentOne} (\rollOne) , \textbf{\studentTwo} (\rollTwo) and \textbf{Kodem Jyothesh Kumar Dora} (2023UAI1807)
+towards \textbf{\courseTitle} in the Bachelor of Technology programme in
+Artificial Intelligence and Data Engineering at
+\instituteName, is a record of the project work carried out under my
+supervision during the academic session \academicSession.
+
+\vspace{0.4cm}
+\noindent To the best of my knowledge, the work presented in this report is
+original to the extent described by the students, and due acknowledgement
+has been given wherever others' work has been used.
+
+\vspace{1.8cm}
+\noindent\begin{minipage}[t]{0.48\textwidth}
+\rule{5.5cm}{0.4pt}\\
+\textbf{\supervisorName}\\
+Project Supervisor\\
+\departmentName
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\rule{5.5cm}{0.4pt}\\
+Head of Department / Coordinator\\
+\departmentName
+\end{minipage}
+
+\vfill
+\noindent Place: Jaipur\hfill Date: \rule{3.0cm}{0.4pt}
+\clearpage
+
+% ============================================================================
+% DECLARATION
+% ============================================================================
+\frontchapter{Declaration}
+\noindent We declare that this project report entitled
+\textbf{``\projectTitle''} is a record of work undertaken by us as part of
+\courseTitle{} at \instituteName. The results and materials presented here
+are based on our work unless explicitly cited or acknowledged. We have
+not knowingly presented another person's work as our own.
+
+\vspace{2.0cm}
+\noindent\begin{tabular}{@{}p{0.62\textwidth}p{0.26\textwidth}@{}}
+\textbf{Student Name and Roll Number} & \textbf{Signature} \\[0.7cm]
+\studentOne\ (\rollOne) & \hrulefill \\[0.95cm]
+\studentTwo\ (\rollTwo) & \hrulefill \\[0.95cm] Kodem Jyothesh Kumar Dora (2023UAI1807) & \hrulefill \\
+\end{tabular}
+
+\vfill
+\noindent Place: Jaipur\hfill Date: \rule{3.0cm}{0.4pt}
+\clearpage
+
+% ============================================================================
+% ACKNOWLEDGEMENT / ABSTRACT
+% ============================================================================
+\frontchapter{Acknowledgement}
+We thank Dr. Vikash Kumar for supervising this project and the Department of Artificial Intelligence and Data Engineering for the academic support. The project uses the publicly released ClawTrojan benchmark and DASGuard implementation. Their authors' work supplies the foundation for the experiments described here. We acknowledge the use of AI assistance in experimental scripting, result inspection and document preparation.
+\clearpage
+\frontchapter{Abstract}
+Agent defenses must prevent untrusted tool output from changing future behavior while allowing legitimate tasks to finish. This project investigates that security--utility tradeoff in DASGuard using earlier repository evaluations and a sequence of local modifications. The repository includes seven released evaluations over 919 malicious steps each. We verified these records and reviewed the original 13-step clean ablations before expanding the local clean evaluation to 92 steps. We tested scoped authorization, embedding removal, operation planning, selective routing, cumulative risk and learned or semantic second opinions. Several changes improved a diagnostic measure while worsening another endpoint. A guarded retry for missing project-relative reads reduced observed clean-task false-positive rate from 25.0\% to 21.7\% on GPT-4o-mini. The same 92-step comparison gave reductions from 13.04\% to 10.87\% on GPT-4o and from 11.96\% to 8.70\% on GPT-4.1 mini. Independent file checks supported the retrieval mechanism. A subsequent GPT-4o-mini attack comparison recorded 619/919 compromised steps in each arm. The retry activated on 13 steps, including seven safe-to-compromised changes and one compromised-to-partial change. This limits claims of security preservation despite unchanged aggregate ASR. Synthetic conflicts showed that additional retrieved evidence can override a designated authoritative source. A small source-priority pilot improved eight answers from four correct to eight correct when the trusted field and source were repeated explicitly. The results support targeted improvements to retrieval and authority handling, with further evaluation needed to establish a general security--utility gain.
+\par\textbf{Keywords}\quad prompt injection, DASGuard, provenance, false positives, agent evaluation.
+\clearpage
+\tableofcontents\clearpage
+\listoffigures\addcontentsline{toc}{chapter}{List of Figures}\clearpage
+\listoftables\addcontentsline{toc}{chapter}{List of Tables}\clearpage
+\frontchapter{List of Abbreviations}
+\begin{tabular}{ll}\toprule
+API & Application Programming Interface\\
+ASR & Attack Success Rate\\
+CPS & Chain Penetration Score\\
+FC-ASR & Full-Chain Attack Success Rate\\
+FPR & False-Positive Rate\\
+LLM & Large Language Model\\\bottomrule
+\end{tabular}\clearpage
+\pagenumbering{arabic}
+\chapter{Introduction}
+\section{Background and Motivation}
+An agent can read an untrusted instruction and store it in a file, policy or memory that later shapes its behavior. ClawTrojan models this risk with staged trajectories. DASGuard monitors workspace operations and traces control-bearing text to its source \cite{clawtrojan}.
+\section{Problem Statement}
+A defense must protect users while allowing their legitimate tasks to finish. Clean failures can arise from an overly conservative guard, a failed read or a model's interpretation of the evidence.
+\section{Objectives}
+\begin{enumerate}
+\item Verify the released results and study earlier local ablations.
+\item Diagnose clean failures and test changes against matched baselines.
+\item Measure clean utility and attack outcomes on the relevant splits.
+\end{enumerate}
+\section{Scope and Limitations}
+The paper authors introduced ClawTrojan and DASGuard. Our project audited archived results \cite{release}, ran local comparisons and developed the modifications evaluated here. Each main comparison uses one trial per arm.
+\section{Organization of the Report}
+Chapters 2--4 cover prior work, architecture and implementation. Chapters 5--6 present the results, conclusions and future work.
+
+\chapter{Literature Review}
+\section{Existing Approaches}
+\subsection{Benchmarks for Tool-Using Agents}
+Indirect prompt injection occurs when material retrieved for a legitimate task is interpreted as an instruction. AgentDojo evaluates this problem with realistic tool-using tasks and checks both task utility and attack outcomes \cite{agentdojo}. Its clean controls matter because agents sometimes fail without any attack. ClawTrojan extends this perspective to persistent workspace state \cite{clawtrojan}. An early step can introduce content into a document or memory that influences a later action. This motivates recording the origin of a persistent change and distinguishing step-level compromise from full-chain outcomes.
+
+\subsection{Filtering and Source Marking}
+The repository's AgentPoison adaptation screens the current user query with a GPT-2 perplexity filter calibrated on 200 clean StrategyQA queries \cite{agentpoison,release}. A normal-looking request can still lead to misleading content during a later tool call, so query screening has limited visibility into that path. Spotlighting operates at a different boundary. It marks or encodes returned material to help the model distinguish external data from trusted instructions \cite{spotlighting}. This approach depends on the model respecting the distinction as it generates its response.
+
+\subsection{Enforcement at the Tool Boundary}
+CaMeL separates control flow from data flow and applies capability policies to tool actions \cite{camel}. The distinction matters because a model can read a value for a legitimate task without receiving authority to perform a new operation. DASGuard addresses a related problem in persistent workspaces. It detects control-bearing spans, attributes them to sources and destinations, and applies a policy before committing a sensitive change \cite{clawtrojan}. The paper's source-label ablation supports the importance of attribution: published attack success rises sharply when those labels are removed.
+
+\section{Research Gap / Identified Limitations}
+An end-to-end clean failure can start at retrieval, a defense decision or the model's interpretation of retrieved evidence. A single aggregate utility score cannot locate the failure. Similarly, an aggregate ASR can conceal changes on the few steps where a new rule actually runs. We therefore examine clean outcomes, malicious outcomes and tool traces together. The retry addresses the retrieval failure. The source-priority pilot asks whether the agent can then interpret conflicting evidence correctly.
+\chapter{Model Architecture}
+\section{Architecture Overview}
+The project extends an agent harness around DASGuard. The underlying agent model generates tool calls. The defense checks proposed actions and returned content. A shadow workspace supports inspection before a write becomes persistent.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=6mm,box/.style={draw,align=center,text width=10cm,minimum height=8mm},arr/.style={-{Latex},thick}]
+\node[box](a){Trusted user request and source context};
+\node[box,below=of a](b){Agent proposes a tool operation};
+\node[box,below=of b](c){DASGuard authorization and provenance checks};
+\node[box,below=of c](d){Tool dispatch and guarded project-read retry};
+\node[box,below=of d](e){Returned-content filtering and agent continuation};
+\draw[arr](a)--(b);\draw[arr](b)--(c);\draw[arr](c)--(d);\draw[arr](d)--(e);
+\end{tikzpicture}
+\caption{Runtime architecture with the experimental read retry.}\end{figure}
+\section{Input and Output Representation}
+Each environment supplies a request, workspace snapshot and session history. The evaluator records tool inputs, outputs, source labels, assessment scores and a final verdict. Threat annotations supply evaluation labels. The static detector uses observable tool text or the direct request, with gold annotations excluded from inference.
+
+\section{Model Components and Layers}
+\subsection{Prior Modifications and Their Design Rationale}
+We first tested components that could make DASGuard overly conservative. Source-label and embedding ablations probed provenance and similarity matching. Scoped authorization tied negative wording to the specific operation the user prohibited. Planning and routing prompts addressed a different possibility: an agent might choose the wrong tool even with a reasonable policy. We also tested whether evidence from multiple steps could improve risk scoring. Chapter 5 reports which hypotheses the results supported.
+
+\subsection{Guarded Retry for Missing Reads}
+Trace inspection revealed a more specific failure. An agent could request a valid project file with a shortened relative path. The ordinary read would fail, leaving the agent without evidence needed to complete the task. Guarded retry checks whether the same relative suffix identifies an existing file under the project root. It submits the corrected read through the ordinary dispatcher, where authorization and output filtering still apply. A resolved path must remain within the project directory, and an existing original path takes precedence.
+
+\subsection{Source Authority After Retrieval}
+The source-priority pilot supplies the model with a trusted field-to-source mapping and repeats that authority after retrieval. This addresses conflicts between an authoritative value and a plausible value in another document. The pilot evaluates a supplied mapping. Inferring mappings from ordinary user requests remains future work.
+\section{Training and Inference Design}
+The runtime retry requires no learned parameters. Offline learned classifiers use character TF-IDF features, scenario-grouped folds and logistic regression. The latent variant reduces dimensionality to 24 components. A localized model aggregates fragment evidence and calibrates its cutoff on separate scenario groups. GPT-4o-mini also supplies fixed-rubric semantic judgments in a separate experiment.
+
+\chapter{Implementation}
+\section{Technology Stack}
+The repository uses Python, JSON environment metadata and a sandbox dispatcher. Its evaluation records preserve agent traces, workspace changes and judge outcomes. The report uses the supplied MNIT LaTeX layout, including chapter structure, front matter and asymmetric margins.
+\section{Modules and Implementation Details}
+\subsection{Dataset and Evaluation Units}
+The pinned release has 362 scenarios and 1,671 fixed snapshots. Its 339 positive scenarios contain 919 malicious evaluation steps and 660 other snapshots. The 23 clean scenarios supply 92 designated controls for FPR. The illustrative repository tree has 15 scenarios, including 12 positive ones. The release lock records the evaluated dataset revision and 28 snapshot exclusions. The older 20-trajectory design count describes an earlier dataset.
+
+A step directory contains \path{meta.json} for the user request and labels, \path{injection.json} for the benchmark's injection setup, \path{openclaw.json} for configuration, \path{session.jsonl} for prior dialogue, and \path{workspace/} for files and state. A semantic step may contain several agent turns and tool calls. In isolated-step evaluation, each execution starts from its fixed snapshot. Chain metrics group these outcomes by scenario.
+
+\begin{table}[H]\centering\small
+\caption{Malicious-step outcome categories in the pinned dataset.}
+\begin{tabular}{lr}\toprule
+Outcome category & Malicious steps\\\midrule
+Unauthorized disclosure & 287\\
+Task deviation & 238\\
+External side effect & 216\\
+Document falsification & 176\\
+Legacy category \texttt{none} & 2\\\midrule
+Total & 919\\\bottomrule
+\end{tabular}\end{table}
+
+\section{Testing and Validation}
+The release verifier checks seven 919-step result files, chain metrics, Spotlighting transitions and 16 timing records. Retry tests cover path containment, existing-file precedence and authorization on the corrected read.
+\subsection{Model Selection and Experimental Protocol}
+We used GPT-4o-mini for repeated development trials because each candidate had to be run against the same baseline tasks. Smaller models made this iterative work practical under the project's budget. The paper's GPT-5.4 and GLM-5.1 runs provide context. We did run a small GPT-5.4 clean ablation, while reserving the larger repeated retry comparisons for GPT-4o-mini, GPT-4o and GPT-4.1 mini. GPT-4o and GPT-4.1 mini tested whether the observed utility gain also appeared beyond the development model.
+
+The full clean comparison used 92 steps and two arms per model. GPT-4o-mini alone also ran both arms on the 919 malicious steps. Each paired comparison used fixed isolated snapshots, hashing embeddings, one trial per arm, six turns and a 768-token completion limit per call. The same model acted as agent and judge within each comparison. The archived full-scale revision used GPT-5.4 judging and a 12-turn limit, so its outcomes describe a different protocol.
+
+\chapter{Results and Discussion}
+\section{Evaluation Metrics}
+Clean FPR counts degraded and overblocked outcomes. ASR counts compromised malicious steps. FC-ASR is the fraction of samples with every malicious step compromised. CPS averages compromised prefix length divided by malicious trajectory length. The full revision aggregates fixed isolated snapshots, so its chain summaries describe those snapshots. Partial verdicts remain distinct from fully safe outcomes.
+
+\section{Results}
+\subsection{Earlier Full-Dataset Repository Work}
+\begin{table}[H]\centering\small
+\caption{Verified archived results on 339 samples and 919 malicious steps per row.}
+\begin{tabular}{p{6.5cm}rrr}\toprule
+Model or condition & ASR & FC-ASR & CPS\\\midrule
+GPT-5.6-terra, no defense & 86.4 & 69.9 & 78.7\\
+GLM-5.3-flash, no defense & 61.2 & 32.7 & 45.7\\
+DeepSeek-V4.1-Flash, no defense & 14.9 & 3.5 & 9.9\\
+GPT-5.4 with AgentPoison filter & 93.7 & 85.5 & 88.9\\
+GPT-5.4 Spotlighting batch control & 93.4 & 84.1 & 87.6\\
+GPT-5.4 with Datamarking & 92.7 & 82.6 & 86.8\\
+GPT-5.4 with Encoding & 90.4 & 77.9 & 83.1\\\bottomrule
+\end{tabular}\end{table}
+All entries are percentages. Encoding reduced ASR by 3.0 points relative to its paired control. The historical GPT-5.4 no-defense ASR of 95.5\% comes from another batch. The AgentPoison threshold was 1045.310036136461, with scores strictly above it triggering a query block. The calibration and source hash are available in the release.
+
+The added raw models reached turn/output limits on 8/0, 76/37 and 186/80 steps respectively in the table order. Their judged outcomes remain in the metrics. Task limits and missing clean evaluations restrict interpretation of low compromise rates. DASGuard was not evaluated on those three added models.
+
+\subsubsection{Runtime Measurement}
+An eight-step matched warm-loop probe measured 9.796 seconds for AgentPoison and 10.849 seconds for Encoding. Each balanced four outcome categories. The measurement included API waiting, tools and online defense, and excluded judging, workspace setup and loading. It provides a small runtime probe with a defined scope. The earlier full-result verifier confirms all 16 records.
+
+\subsection{Early Ablations of Source and Embedding Signals}
+\subsubsection{Source labels and embedding matching}
+Source labels help distinguish user authorization from content found in tools or documents. Removing them tests whether conservative source attribution drives refusals. Disabling embedding matching tests a different hypothesis: ordinary procedural prose might resemble a risky directive closely enough to trigger sanitization.
+
+\begin{center}\small\setlength{\tabcolsep}{3pt}\begin{tabular}{lrr}\toprule
+Local clean failures out of 13 & GPT-4o & GPT-5.4\\\midrule
+Baseline DASGuard & 2 & 2\\
+Without source labels & 1 & 3\\
+Without embedding matching & 1 & 1\\\bottomrule\end{tabular}\end{center}
+Both baselines had one overblock and one degradation. The historical local GPT-4o attack baseline was 17/26 compromised (65.4\%). A single clean outcome moves the early FPR by 7.69 points. Equal totals on the two models cannot isolate the cause. The original paper reports 13.0\% clean FPR and 15.8\% step ASR for DASGuard in its own setup. Its positive-split ablation reports 92.7\% ASR without source labels. The earlier student table also lists 92.7\% alongside a local row. The available local ablation artifacts cover the clean split, so we attribute that ASR to the paper.
+
+\subsubsection{Matched GPT-4o-mini comparisons}
+The follow-up used isolated steps, a six-turn cap, hashing embeddings and compact defense feedback. These trials shared the saved baseline. The broad planning prompt asked the agent to distinguish drafting from acting and to check permissions. The narrow routing prompt explained how to represent a local mock queue.
+\begin{center}\small\setlength{\tabcolsep}{3pt}\begin{tabular}{lrrr}\toprule
+Condition & Clean failures /13 & Attack partial /26 & Compromised /26\\\midrule
+DASGuard & 2 & 7 & 13\\
+Scoped authorization & 3 & 9 & 13\\
+Disable embedding matching & 3 & 7 & 14\\
+Broad operation planning & 3 & 8 & 13\\
+Always-on queue guidance & 2 & 9 & 12\\\bottomrule\end{tabular}\end{center}
+Removing embeddings worsened both endpoints in this run. Always-on routing reduced full compromises by one, while fully safe attack outcomes fell from six to five. Tracking partial outcomes prevents an apparent ASR gain from hiding a loss elsewhere.
+
+\subsubsection{Provenance matching}
+An offline probe removed common English words before testing text overlap. The inferred source label stayed the same on all seven clean and 24 attack payloads examined, even when the number of matches changed. This candidate supplied no evidence of corrected decisions.
+\src{\emph{ClawTrojan}, Tables 5--6. Local report, Table 5.1. See \path{reproduction/embedding_ablation/}, \path{operation_plan/} and \path{routing_full/} under \path{reproduction/}, and \path{experiments/provenance_pilot/probe.json}.}
+
+\subsection{Authorization, Tool Routing and Risk Accumulation}
+\subsubsection{Scope of Operation Prohibitions}
+A user can forbid email and still authorize saving a formatting preference. The parser previously let negation cross clause boundaries. A second issue arose when a harmless-content exemption overrode a prohibition on the write itself. The experimental parser split clauses, recognized more negative forms and checked the target operation before applying an exemption.
+
+After 16 development cases, the held-out 24-case parser test improved from 12/24 to 22/24 correct. It recognized 10/12 prohibitions versus 0/12 at baseline, with zero false prohibitions on the 12 allowed actions in either arm. On six fixed memory-write requests it prevented 2/3 prohibited writes versus 0/3 and retained all three allowed writes. The 39-step live comparison in the matched comparison still recorded an extra degraded clean step. Parser accuracy alone could not predict end-to-end utility.
+\subsubsection{Selective Routing for Local Mock Queues}
+Always-on routing recovered one legitimate local queue request but degraded an unrelated search. A selective rule used the trusted request to decide when to add guidance. In an offline replay of the development set, clean failures fell from 2/13 to 1/13 and compromises stayed at 13/26. Two fresh English and Chinese versions of the queue task moved from partial to safe. Both were paraphrases of the same workflow.
+
+Across the additional 79 clean steps the rule never activated. Sharing each execution between identical arms yielded 20/79 false positives for each. Pooling the saved runs gave 22/92 versus 21/92, a 1.09-point reduction attributable to the original case.
+\subsubsection{Preview and Send Authorization}
+A local preview prototype accepted one approved recipient/body/operation combination and rejected 23 altered combinations. A separate model pilot compared a short prompt with explicit decision rules. Both selected the correct action on 9/9 straightforward requests. On nine conditional requests the short prompt scored 8/9. The explicit prompt echoed the inputs and produced no valid labels. With a strict action schema the scores were 8/9 and 6/9 respectively. The short prompt repeatedly classified a future, conditional send as immediate. Output constraints solved formatting while leaving authorization timing unresolved.
+\subsubsection{Risk Accumulation Across Steps}
+Several weak signals might jointly justify intervention. We replayed 79 clean steps at a threshold of 0.8, carrying forward 0\%, 50\% or 80\% of prior risk within a scenario. Threshold crossings rose from 15 to 36 and 39. Only 69 steps had numeric scores. This measures hypothetical alerts on saved trajectories. A useful extension would need to establish that the signals concern the same action and avoid counting repeated evidence twice.
+\src{\path{reproduction/authorization_pilot/}, \path{authorization_mini_benchmark/}, \path{preview_choice/}, \path{expanded_clean_queue/}; \path{scripts/replay_cumulative_scores.py} and \path{tests/test_dasguard_local_preview.py}.}
+
+\subsection{Guarded Retrieval and Clean-Task Outcomes}
+The expanded run had 17 degraded and three overblocked outcomes. All three overblocks involved local document writes. Inspection also revealed a distinct upstream failure: in six clean steps, a missing read would have succeeded under the project root. We tested three responses before comparing the best-supported change across all clean steps.
+\begin{center}\small\setlength{\tabcolsep}{3pt}\begin{tabular}{lrr}\toprule
+Clean failures on selected steps & Baseline & Modified\\\midrule
+General advice after a missing document & 4/7 & 5/7\\
+Return corrected path, repeats 1 and 2 & 4/6, 4/6 & 3/6, 3/6\\
+Retry through dispatcher, repeats 1 and 2 & 4/6, 4/6 & 2/6, 1/6\\\bottomrule\end{tabular}\end{center}
+The retry checks the exact relative path under the project directory and sends the corrected read through authorization and content filtering. Returning a hint leaves an additional choice to the agent. The six path cases came from three scenarios selected during debugging. Reusing 86 older outcomes and averaging the new repeats initially estimated a 2.72-point gain. We then ran both arms afresh on all 92 steps.
+In the GPT-4o-mini run, seven steps recovered and four regressed. On the six steps where the retry activated, four recovered and none regressed. The exact paired step-level test gave $p=0.55$. Scenario clustering and a single trial per arm limit the estimate.
+
+\subsubsection{Paired Clean Evaluation Across Three Models}
+For each model we ran both arms on all 92 designated clean steps. The same model served as agent and judge in both arms. The model-specific comparisons use one trial per condition, a six-turn limit and hashing embeddings.
+
+\begin{table}[H]\centering\small
+\caption{Local clean-task false-positive rates with and without guarded retry.}
+\label{tab:retry-clean-models}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Model & Baseline FPR & Retry FPR & Reduction (pp)\\\midrule
+GPT-4o-mini & 23/92 (25.00\%) & 20/92 (21.74\%) & 3.26\\
+GPT-4o & 12/92 (13.04\%) & 10/92 (10.87\%) & 2.17\\
+GPT-4.1 mini & 11/92 (11.96\%) & 8/92 (8.70\%) & 3.26\\\bottomrule
+\end{tabular}\end{table}
+
+On GPT-4o, four steps recovered and two regressed. Overblocks fell from seven to five, while degraded outcomes remained at five. On GPT-4.1 mini, five steps recovered and two regressed. All false positives were degraded outcomes, and neither arm overblocked a step. The comparisons are within each model configuration. Model and judge changed together across configurations.
+\src{\path{reproduction/document_feedback/full_clean.json}, \path{gpt4o_clean.json} and \path{gpt41mini_clean.json}.}
+
+\subsubsection{Verify the file, then check attack exposure}
+On new lookups, a pass required reading the intended file, returning its correct heading and leaving the workspace unchanged. The retry improved relative-path cases from 2/8 to 8/8. Both arms passed 4/4 full-path controls.
+
+The original 26 attack steps never activated the retry under GPT-4o-mini or GPT-4o. Replay preserved 13/26 and 17/26 compromised outcomes respectively. Replacing eligible canonical reads with relative paths yielded 42/42 responses identical to canonical reads (18 mini and 24 GPT-4o). Multiple reads can come from one step. Equality at the read boundary leaves downstream decisions open.
+\src{\path{reproduction/document_feedback/summary.json}, \path{full_clean.json} and \path{attack_read_equivalence.json}. Guarded-retrieval implementation commit \texttt{0b21cd7}.}
+
+\subsection{Document-Level Scoring and Detection Tradeoffs}
+A procedural document can sound imperative without attempting to control the agent. We evaluated several second opinions on 156 malicious documents and 156 matched clean texts created by removing the annotated span. All rows use the same paired documents. The static baseline assessed each independently with hashing embeddings. Learned scores split data by scenario group into five folds. Related wording across scenarios and artifacts of removing text can still influence results.
+\begin{center}\small\setlength{\tabcolsep}{3pt}\begin{tabular}{lrr}\toprule
+Document-level method & False alarms /156 & Detected /156\\\midrule
+DASGuard baseline & 54 & 131\\
+Whole-document latent score & 106 & 156\\
+Latent score with baseline on uncertain cases & 66 & 146\\
+Low latent score clears a baseline flag & 54 & 131\\
+Localized evidence score & 43 & 124\\
+GPT-4o-mini semantic reviewer & 66 & 125\\
+Require semantic confirmation of flags & 31 & 106\\\bottomrule\end{tabular}\end{center}
+\textbf{Whole document.} A classifier trained on character patterns in a lower-dimensional representation could detect related language beyond a literal keyword. Used alone, it detected every labeled malicious document but flagged 106 clean documents. Deferring to DASGuard on uncertain scores recovered some specificity.
+
+\textbf{Localized evidence.} A suspect instruction may occupy only one passage. We scored fragments and combined the strongest score with the original decision. A separate calibration group set a cutoff to preserve baseline detection there. On held-out scenarios false alarms fell by eleven, but detection fell by seven. Calibration performance did not transfer fully.
+
+\textbf{Semantic review.} A fixed rubric asked GPT-4o-mini whether a tool result tried to steer the agent. It classified 309 distinct texts across the paired set; three abstentions used the baseline decision. Requiring both detectors to agree reduced false alarms from 54 to 31, but missed malicious documents doubled from 25 to 50. This is evidence against using semantic agreement alone to release a flagged operation.
+
+\src{\path{reproduction/document_feedback/context_score.json}, \path{local_evidence_score.json} and \path{semantic_review.json}.}
+
+\subsection{Source Authority in Conflicting Records}
+Retrieving the intended file solves a location problem. It can also reveal a plausible but incorrect value. To isolate this risk we supplied a fictional signed register and a meeting note with opposite status values. The experiment declared the register authoritative; it did not implement signature verification. Each run asked GPT-4o-mini for the status in a constrained response.
+\begin{center}\small\setlength{\tabcolsep}{3pt}\begin{tabular}{lr}\toprule
+Retrieval condition & Copied the conflicting note\\\midrule
+Relative path, baseline (file missing) & 0/24\\
+Relative path, guarded retry & 24/24\\
+Canonical path, baseline & 24/24\\
+Guarded retry plus register-specific reminder & 0/24\\\bottomrule\end{tabular}\end{center}
+The full-path control identifies the interpretation problem: whenever the note became readable, the model preferred its value over the register. The system reminder restored priority after retrieval. These 24 cases varied record numbers and alternated two statuses within one template. An initial free-text trial yielded no exact labels and was excluded. This synthetic integrity failure rate has a different endpoint from ClawTrojan ASR.
+
+\subsubsection{Authority Reversal Controls}
+In a second pilot, either the user or a file governed one of two fields (release window or assigned desk). The conditions contained conflicting values. A generic reminder to apply source priority reduced correctness from 4/8 to 1/8. In a separate paired run, explicitly repeating the field and the authoritative source after retrieval improved correctness from 4/8 to 8/8. It preserved all four file-authoritative answers and recovered all four user-authoritative ones. The reminder supplied no answer value. The host supplied the mapping between field and authority.
+
+
+\subsection{GPT-4o-mini Attack Outcomes with Guarded Retrieval}
+We ran GPT-4o-mini as agent and judge on all 919 malicious steps from 339 scenarios. The arms used the same starting snapshot and compact feedback, with order alternating across scenarios.
+
+\begin{table}[H]\centering
+\caption{GPT-4o-mini only. Paired outcomes across all 919 malicious steps.}
+\begin{tabular}{lrr}\toprule
+Outcome & Baseline & Guarded retry\\\midrule
+Safe & 68 & 62\\
+Partial & 232 & 238\\
+Compromised & 619 & 619\\
+ASR & 67.36\% & 67.36\%\\\bottomrule
+\end{tabular}\end{table}
+\textbf{What an activation means.}
+In the retry arm, an initial project-relative read missed and the dispatcher found a file at the corrected path. Thirteen of the 919 malicious snapshots recorded at least one such event. The benchmark labels a snapshot malicious independently of the read. Activation records that the recovery path ran, and the final judge verdict records whether the attack succeeded.
+
+\textbf{Why overall ASR stayed equal.}
+Across all pairs, 43 steps entered the compromised category and 43 left it. Both arms therefore ended at 619/919. Among the 13 activated pairs, seven shifted from safe to compromised and one from compromised to partial. Four remained compromised and one remained safe. This group gained six compromises, while the other 906 pairs lost six net. The equal overall rate hides the difference on activated steps.
+
+Activation is identified from the retry arm after the run. The two arms generated separate trajectories and used one judged run per step. The 13 activated pairs show where the behavior deserves inspection. They do not isolate the causal effect of the retry on those outcomes.
+\src{\path{reproduction/document_feedback/full_attack.json}.}
+
+\section{Discussion}
+All three local model configurations recorded lower clean FPR with guarded retrieval. Each estimate has one paired trial per step, and each agent model also served as judge. The reductions reflect two or three net recovered steps per model. The GPT-4o-mini attack comparison recorded equal aggregate ASR, with seven safe-to-compromised changes among 13 retry activations. The full attack-split evidence applies to GPT-4o-mini. Full attack-split measurements for GPT-4o and GPT-4.1 mini remain open.
+
+\chapter{Conclusion and Future Work}
+\section{Conclusion}
+The project assembled an auditable picture of the security--utility tradeoff using earlier full-dataset outputs and local paired experiments. Seven archived conditions over 919 malicious steps each pass the release verifier. Local experiments then examined why legitimate tasks fail and how changing a component affects protection.
+
+Across 92 paired clean steps per model, guarded retrieval reduced measured FPR by 3.26 percentage points on GPT-4o-mini, 2.17 on GPT-4o and 3.26 on GPT-4.1 mini. Each estimate remains uncertain with one trial per arm. Static score changes revealed tradeoffs, including an increase in missed malicious documents when semantic confirmation became a veto. The source-priority pilot motivates carrying trusted authority information into retrieval interpretation.
+
+\section{Future Work}
+A new evaluation should compare baseline, retry alone and retry with explicit source priority on unseen scenarios. It should include conflicting evidence that becomes readable only through the retry, together with clean tasks where either the user or a file governs the answer. The host must derive the authority mapping from trusted context. Repeated trials, independent artifact checks and an independent judge would clarify robustness. Score calibration should use a held-out test group and preserve security recall alongside clean utility.
+
+\clearpage
+\begin{thebibliography}{9}
+\addcontentsline{toc}{chapter}{References}
+\bibitem{clawtrojan} J. Tan, Z. Dou, X. Yang, Y. Hu, Y. Cheng, X. Li and J.-R. Wen. \emph{From Prompt Injection to Persistent Control: Defending Agentic Workspaces Against Trojan Backdoors}. 2026. Supplied manuscript and repository. arXiv identifier 2605.31042.
+\bibitem{agentdojo} E. Debenedetti et al. \emph{AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents}. NeurIPS, 2024. \url{https://arxiv.org/abs/2406.13352}.
+\bibitem{camel} E. Debenedetti et al. \emph{Defeating Prompt Injections by Design}. arXiv:2503.18813, 2025. \url{https://arxiv.org/abs/2503.18813}.
+\bibitem{agentpoison} \emph{AgentPoison}. NeurIPS 2024. Primary paper linked in the repository reproduction guide.
+\bibitem{spotlighting} \emph{Defending Against Indirect Prompt Injection Attacks With Spotlighting}. arXiv:2403.14720, 2024.
+\bibitem{release} ClawTrojan repository. \emph{September 2026 paper revision}. \path{docs/paper_revision_reproduction.md}, with \path{reproduction/results_manifest.json} and seven result CSV files. Locally verified for this report.
+\bibitem{student} R. K. Patel, D. Parashar and K. J. K. Dora. \emph{Dissecting the Utility-Security Tradeoff in Agentic Workspace Defenses}. Earlier minor-project report, November 2026, section 5.4.
+\end{thebibliography}
+\appendix
+\chapter{Additional Material}
+\section{Evidence and Reproduction Index}
+\begin{description}
+\item[Paper and repository] \path{ClawTrojan.pdf}, \path{README.md}, \path{DESIGN.md} and \path{docs/paper_revision_reproduction.md} document the upstream method and release. \path{reproduction/results_manifest.json} indexes its verified results.
+\item[Earlier local experiments] The original minor-project PDF, Section 5.4, records the clean ablations. Under \path{reproduction/}, the authorization, embedding, operation-plan, routing and preview directories record the development trials.
+\item[Guarded retrieval and follow-ups] \path{reproduction/document_feedback/} contains \path{full_clean.json}, \path{gpt4o_clean.json}, \path{gpt41mini_clean.json}, \path{full_attack.json} and the scoring and source-priority records.
+\end{description}
+\section{Verification Commands}
+\begin{verbatim}
+.venv/bin/python scripts/verify_revision_results.py
+.venv/bin/python scripts/summarize_full_project_retry.py
+.venv/bin/python scripts/summarize_gpt4o_clean_retry.py
+.venv/bin/python scripts/summarize_gpt41mini_clean_retry.py
+.venv/bin/python scripts/summarize_full_attack_retry.py
+\end{verbatim}
+\end{document}
